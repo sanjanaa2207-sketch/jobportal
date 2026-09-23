@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+
+        <h2>JobPortal</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#">Jobs</a>
+            <a href="#">Internships</a>
+            <a href="my-applications.html">My Applications</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Find Your Dream Job</h1>
+
+        <p>
+            Find jobs and internships that match your skills and career goals.
+        </p>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                placeholder="Search jobs or internships"
+            >
+
+            <input
+                type="text"
+                placeholder="Location"
+            >
+
+            <button>Search</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Jobs Section -->
+    <section class="jobs">
+
+        <h2>Latest Opportunities</h2>
+
+
+        <!-- Job 1 -->
+        <div class="job-card">
+
+            <h3>Software Developer Intern</h3>
+
+            <p>ABC Technologies</p>
+
+            <p>📍 Bangalore</p>
+
+            <button onclick="viewJob(
+                'Software Developer Intern',
+                'ABC Technologies',
+                'Bangalore',
+                'Work with the development team to build and test software applications.',
+                'HTML, CSS, JavaScript, Programming'
+            )">
+                View Details
+            </button>
+
+            <button onclick="applyJob('Software Developer Intern')">
+                Apply Now
+            </button>
+
+        </div>
+
+
+        <!-- Job 2 -->
+        <div class="job-card">
+
+            <h3>HR Intern</h3>
+
+            <p>XYZ Company</p>
+
+            <p>📍 Bangalore</p>
+
+            <button onclick="viewJob(
+                'HR Intern',
+                'XYZ Company',
+                'Bangalore',
+                'Help the HR team with recruitment and employee-related activities.',
+                'Communication, MS Office, Recruitment'
+            )">
+                View Details
+            </button>
+
+            <button onclick="applyJob('HR Intern')">
+                Apply Now
+            </button>
+
+        </div>
+
+
+        <!-- Job 3 -->
+        <div class="job-card">
+
+            <h3>Business Analyst Intern</h3>
+
+            <p>Tech Solutions</p>
+
+            <p>📍 Bangalore</p>
+
+            <button onclick="viewJob(
+                'Business Analyst Intern',
+                'Tech Solutions',
+                'Bangalore',
+                'Assist in analysing business data and preparing reports.',
+                'Excel, Data Analysis, Communication'
+            )">
+                View Details
+            </button>
+
+            <button onclick="applyJob('Business Analyst Intern')">
+                Apply Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOB DETAILS BOX -->
+
+    <div id="jobDetails" class="job-details">
+
+        <h2 id="detailTitle"></h2>
+
+        <p>
+            <strong>Company:</strong>
+            <span id="detailCompany"></span>
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            <span id="detailLocation"></span>
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            <span id="detailDescription"></span>
+        </p>
+
+        <p>
+            <strong>Required Skills:</strong>
+            <span id="detailSkills"></span>
+        </p>
+
+        <button onclick="closeDetails()">
+            Close
+        </button>
+
+    </div>
+
+
+    <!-- Application Form -->
+
+    <div id="applyForm" class="apply-form">
+
+        <h2>Apply for Internship</h2>
+
+        <input
+            type="text"
+            id="appName"
+            placeholder="Your Name"
+        >
+
+        <input
+            type="email"
+            id="appEmail"
+            placeholder="Your Email"
+        >
+
+        <input
+            type="text"
+            id="appPhone"
+            placeholder="Phone Number"
+        >
+
+        <input
+            type="text"
+            id="appEducation"
+            placeholder="Education"
+        >
+        <input
+    type="file"
+    id="appResume"
+    accept=".pdf,.doc,.docx"
+>
+
+        <button onclick="submitApplication()">
+            Submit Application
+        </button>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

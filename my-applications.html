@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <h2>JobPortal</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="my-applications.html">My Applications</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+
+    <section class="applications">
+
+        <h1>My Applications</h1>
+
+        <div id="applicationList"></div>
+
+    </section>
+
+
+    <script>
+
+        // Get all applications
+
+        const applications =
+            JSON.parse(localStorage.getItem("applications")) || [];
+
+
+        const container =
+            document.getElementById("applicationList");
+
+
+        // If no applications
+
+        if (applications.length === 0) {
+
+            container.innerHTML = `
+                <p>You have not applied for any job yet.</p>
+            `;
+
+        }
+
+
+        // Show all applications
+
+        else {
+
+            applications.forEach(function(application, index) {
+
+                container.innerHTML += `
+
+                    <div class="job-card">
+
+                        <h2>
+                            Application ${index + 1}
+                        </h2>
+
+                        <h3>
+                            ${application.job}
+                        </h3>
+
+                        <p>
+                            <strong>Name:</strong>
+                            ${application.name}
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            ${application.email}
+                        </p>
+
+                        <p>
+                            <strong>Phone:</strong>
+                            ${application.phone}
+                        </p>
+
+                        <p>
+                            <strong>Education:</strong>
+                            ${application.education}
+                        </p>
+
+                        <p>
+                            <strong>Resume:</strong>
+                            ${application.resume}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            ${application.status}
+                        </p>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
