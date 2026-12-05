@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,7 +14,6 @@
 <body>
 
     <header>
-
         <h2>JobPortal</h2>
 
         <nav>
@@ -21,9 +21,7 @@
             <a href="my-applications.html">My Applications</a>
             <a href="login.html">Login</a>
         </nav>
-
     </header>
-
 
     <section class="applications">
 
@@ -33,81 +31,88 @@
 
     </section>
 
-
     <script>
 
-        // Get all applications
+        const container = document.getElementById("applicationList");
 
-        const applications =
-            JSON.parse(localStorage.getItem("applications")) || [];
+        // Get applications from localStorage
+        let applications = [];
 
+        try {
+            const savedApplications =
+                JSON.parse(localStorage.getItem("applications"));
 
-        const container =
-            document.getElementById("applicationList");
+            if (Array.isArray(savedApplications)) {
+                applications = savedApplications;
+            } else {
+                applications = [];
+            }
 
+            // Support older saved application data
+            if (applications.length === 0) {
+                const oldApplication =
+                    JSON.parse(localStorage.getItem("application"));
 
-        // If no applications
+                if (oldApplication) {
+                    applications.push(oldApplication);
+                }
+            }
 
+        } catch (error) {
+            applications = [];
+        }
+
+        // Show message if no applications
         if (applications.length === 0) {
 
-            container.innerHTML = `
-                <p>You have not applied for any job yet.</p>
-            `;
+            const message = document.createElement("p");
+            message.textContent =
+                "You have not applied for any job yet.";
+
+            container.appendChild(message);
 
         }
 
-
-        // Show all applications
-
+        // Display all applications
         else {
 
             applications.forEach(function(application, index) {
 
-                container.innerHTML += `
+                const card = document.createElement("div");
+                card.className = "job-card";
 
-                    <div class="job-card">
+                function addText(label, value) {
 
-                        <h2>
-                            Application ${index + 1}
-                        </h2>
+                    const paragraph = document.createElement("p");
 
-                        <h3>
-                            ${application.job}
-                        </h3>
+                    const strong = document.createElement("strong");
+                    strong.textContent = label + ": ";
 
-                        <p>
-                            <strong>Name:</strong>
-                            ${application.name}
-                        </p>
+                    paragraph.appendChild(strong);
+                    paragraph.appendChild(
+                        document.createTextNode(value || "Not provided")
+                    );
 
-                        <p>
-                            <strong>Email:</strong>
-                            ${application.email}
-                        </p>
+                    card.appendChild(paragraph);
+                }
 
-                        <p>
-                            <strong>Phone:</strong>
-                            ${application.phone}
-                        </p>
+                const heading = document.createElement("h2");
+                heading.textContent = "Application " + (index + 1);
+                card.appendChild(heading);
 
-                        <p>
-                            <strong>Education:</strong>
-                            ${application.education}
-                        </p>
+                const jobTitle = document.createElement("h3");
+                jobTitle.textContent = application.job || "Internship";
+                card.appendChild(jobTitle);
 
-                        <p>
-                            <strong>Resume:</strong>
-                            ${application.resume}
-                        </p>
+                addText("Name", application.name);
+                addText("Email", application.email);
+                addText("Phone", application.phone);
+                addText("Education", application.education);
+                addText("Resume", application.resume);
+                addText("Status", application.status);
+                addText("Application Date", application.date);
 
-                        <p>
-                            <strong>Status:</strong>
-                            ${application.status}
-                        </p>
-
-                    </div>
-
-                `;
+                container.appendChild(card);
 
             });
 
