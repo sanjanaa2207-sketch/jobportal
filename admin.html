@@ -40,77 +40,110 @@
     </section>
 
 
-    <script>
+   
+<script>
+    const container = document.getElementById("adminApplications");
 
-        const applications =
-            JSON.parse(localStorage.getItem("applications")) || [];
+    function showApplications() {
+        let applications = [];
 
-
-        const container =
-            document.getElementById("adminApplications");
-
-
-        if (applications.length === 0) {
-
-            container.innerHTML = `
-                <p>No applications received yet.</p>
-            `;
-
-        } else {
-
-            applications.forEach(function(application, index) {
-
-                container.innerHTML += `
-
-                    <div class="job-card">
-
-                        <h2>
-                            Application ${index + 1}
-                        </h2>
-
-                        <h3>
-                            ${application.job}
-                        </h3>
-
-                        <p>
-                            <strong>Applicant Name:</strong>
-                            ${application.name}
-                        </p>
-
-                        <p>
-                            <strong>Email:</strong>
-                            ${application.email}
-                        </p>
-
-                        <p>
-                            <strong>Phone:</strong>
-                            ${application.phone}
-                        </p>
-
-                        <p>
-                            <strong>Education:</strong>
-                            ${application.education}
-                        </p>
-
-                        <p>
-                            <strong>Resume:</strong>
-                            ${application.resume}
-                        </p>
-
-                        <p>
-                            <strong>Status:</strong>
-                            ${application.status}
-                        </p>
-
-                    </div>
-
-                `;
-
-            });
-
+        try {
+            applications = JSON.parse(localStorage.getItem("applications")) || [];
+        } catch (error) {
+            applications = [];
         }
 
-    </script>
+        container.innerHTML = "";
+
+        if (applications.length === 0) {
+            container.textContent = "No applications received yet.";
+            return;
+        }
+
+        applications.forEach(function(application, index) {
+            const card = document.createElement("div");
+            card.className = "job-card";
+
+            const heading = document.createElement("h2");
+            heading.textContent = "Application " + (index + 1);
+            card.appendChild(heading);
+
+            const fields = [
+                ["Job", application.job],
+                ["Applicant Name", application.name],
+                ["Email", application.email],
+                ["Phone", application.phone],
+                ["Education", application.education],
+                ["Resume", application.resume],
+                ["Status", application.status || "Application Submitted"]
+            ];
+
+            fields.forEach(function(field) {
+                const p = document.createElement("p");
+                const strong = document.createElement("strong");
+                strong.textContent = field[0] + ": ";
+                p.appendChild(strong);
+                p.appendChild(document.createTextNode(field[1] || "Not provided"));
+                card.appendChild(p);
+            });
+
+            const label = document.createElement("label");
+            label.textContent = "Update Status: ";
+
+            const select = document.createElement("select");
+
+            const statuses = [
+                "Application Submitted",
+                "Under Review",
+                "Shortlisted",
+                "Rejected"
+            ];
+
+            statuses.forEach(function(status) {
+                const option = document.createElement("option");
+                option.value = status;
+                option.textContent = status;
+
+                if ((application.status || "Application Submitted") === status) {
+                    option.selected = true;
+                }
+
+                select.appendChild(option);
+            });
+
+            select.addEventListener("change", function() {
+                let latestApplications =
+                    JSON.parse(localStorage.getItem("applications")) || [];
+
+                latestApplications[index].status = select.value;
+
+                localStorage.setItem(
+                    "applications",
+                    JSON.stringify(latestApplications)
+                );
+
+                const latest = JSON.parse(
+                    localStorage.getItem("application") || "null"
+                );
+
+                if (latest && latest.email === latestApplications[index].email &&
+                    latest.job === latestApplications[index].job) {
+                    latest.status = select.value;
+                    localStorage.setItem("application", JSON.stringify(latest));
+                }
+
+                alert("Application status updated!");
+            });
+
+            label.appendChild(select);
+            card.appendChild(label);
+            container.appendChild(card);
+        });
+    }
+
+    showApplications();
+</script>
+
 
 </body>
 
