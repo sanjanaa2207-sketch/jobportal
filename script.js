@@ -1,125 +1,202 @@
 
-<!DOCTYPE html>
-<html lang="en">
+alert("JavaScript is working!");
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>My Applications</title>
+// ===============================
+// SEARCH JOBS
+// ===============================
 
-    <link rel="stylesheet" href="style.css">
-</head>
+const searchButton = document.querySelector(".search-box button");
 
-<body>
+if (searchButton) {
 
-    <header>
-        <h2>JobPortal</h2>
+    searchButton.addEventListener("click", function () {
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="my-applications.html">My Applications</a>
-            <a href="login.html">Login</a>
-        </nav>
-    </header>
+        const inputs = document.querySelectorAll(".search-box input");
 
-    <section class="applications">
+        const jobInput = inputs[0].value.toLowerCase().trim();
+        const locationInput = inputs[1].value.toLowerCase().trim();
 
-        <h1>My Applications</h1>
+        const jobs = document.querySelectorAll(".job-card");
 
-        <div id="applicationList"></div>
+        jobs.forEach(function (job) {
 
-    </section>
+            const jobText = job.innerText.toLowerCase();
 
-    <script>
-
-        const container = document.getElementById("applicationList");
-
-        // Get applications from localStorage
-        let applications = [];
-
-        try {
-            const savedApplications =
-                JSON.parse(localStorage.getItem("applications"));
-
-            if (Array.isArray(savedApplications)) {
-                applications = savedApplications;
+            if (
+                jobText.includes(jobInput) &&
+                jobText.includes(locationInput)
+            ) {
+                job.style.display = "block";
             } else {
-                applications = [];
+                job.style.display = "none";
             }
 
-            // Support older saved application data
-            if (applications.length === 0) {
-                const oldApplication =
-                    JSON.parse(localStorage.getItem("application"));
+        });
 
-                if (oldApplication) {
-                    applications.push(oldApplication);
-                }
-            }
+    });
 
-        } catch (error) {
+}
+
+
+// ===============================
+// VIEW JOB DETAILS
+// ===============================
+
+function viewJob(title, company, location, description, skills) {
+
+    document.getElementById("detailTitle").innerText = title;
+    document.getElementById("detailCompany").innerText = company;
+    document.getElementById("detailLocation").innerText = location;
+    document.getElementById("detailDescription").innerText = description;
+    document.getElementById("detailSkills").innerText = skills;
+
+    document.getElementById("jobDetails").style.display = "block";
+
+    document.getElementById("jobDetails").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// ===============================
+// CLOSE JOB DETAILS
+// ===============================
+
+function closeDetails() {
+
+    document.getElementById("jobDetails").style.display = "none";
+
+}
+
+
+// ===============================
+// APPLY FOR JOB
+// ===============================
+
+function applyJob(title) {
+
+    const loggedIn = localStorage.getItem("loggedIn");
+
+    if (loggedIn !== "true") {
+
+        alert("Please login first to apply for this job.");
+
+        window.location.href = "login.html";
+
+        return;
+    }
+
+    localStorage.setItem("selectedJob", title);
+
+    const form = document.getElementById("applyForm");
+
+    form.style.display = "block";
+
+    form.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// ===============================
+// SUBMIT APPLICATION
+// ===============================
+
+function submitApplication() {
+
+    const name = document.getElementById("appName").value.trim();
+    const email = document.getElementById("appEmail").value.trim();
+    const phone = document.getElementById("appPhone").value.trim();
+    const education = document.getElementById("appEducation").value.trim();
+
+    const resumeInput = document.getElementById("appResume");
+    const resume = resumeInput ? resumeInput.files[0] : null;
+
+    if (!name || !email || !phone || !education) {
+
+        alert("Please fill all the details.");
+
+        return;
+    }
+
+    const job = localStorage.getItem("selectedJob");
+
+    const application = {
+
+        name: name,
+        email: email,
+        phone: phone,
+        education: education,
+
+        resume: resume
+            ? resume.name
+            : "No resume uploaded",
+
+        job: job || "Internship",
+
+        status: "Application Submitted",
+
+        date: new Date().toLocaleDateString()
+
+    };
+
+
+    // GET EXISTING APPLICATIONS
+
+    let applications = [];
+
+    try {
+
+        applications =
+            JSON.parse(localStorage.getItem("applications")) || [];
+
+        if (!Array.isArray(applications)) {
             applications = [];
         }
 
-        // Show message if no applications
-        if (applications.length === 0) {
+    } catch (error) {
 
-            const message = document.createElement("p");
-            message.textContent =
-                "You have not applied for any job yet.";
+        applications = [];
 
-            container.appendChild(message);
+    }
 
-        }
 
-        // Display all applications
-        else {
+    // ADD NEW APPLICATION
 
-            applications.forEach(function(application, index) {
+    applications.push(application);
 
-                const card = document.createElement("div");
-                card.className = "job-card";
 
-                function addText(label, value) {
+    // SAVE ALL APPLICATIONS
 
-                    const paragraph = document.createElement("p");
+    localStorage.setItem(
+        "applications",
+        JSON.stringify(applications)
+    );
 
-                    const strong = document.createElement("strong");
-                    strong.textContent = label + ": ";
 
-                    paragraph.appendChild(strong);
-                    paragraph.appendChild(
-                        document.createTextNode(value || "Not provided")
-                    );
+    // SAVE LATEST APPLICATION
 
-                    card.appendChild(paragraph);
-                }
+    localStorage.setItem(
+        "application",
+        JSON.stringify(application)
+    );
 
-                const heading = document.createElement("h2");
-                heading.textContent = "Application " + (index + 1);
-                card.appendChild(heading);
 
-                const jobTitle = document.createElement("h3");
-                jobTitle.textContent = application.job || "Internship";
-                card.appendChild(jobTitle);
+    alert("Application submitted successfully!");
 
-                addText("Name", application.name);
-                addText("Email", application.email);
-                addText("Phone", application.phone);
-                addText("Education", application.education);
-                addText("Resume", application.resume);
-                addText("Status", application.status);
-                addText("Application Date", application.date);
 
-                container.appendChild(card);
+    // CLEAR FORM
 
-            });
+    document.getElementById("appName").value = "";
+    document.getElementById("appEmail").value = "";
+    document.getElementById("appPhone").value = "";
+    document.getElementById("appEducation").value = "";
 
-        }
+    if (resumeInput) {
+        resumeInput.value = "";
+    }
 
-    </script>
-
-</body>
-
-</html>
+}
